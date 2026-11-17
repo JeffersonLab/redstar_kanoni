@@ -1,11 +1,21 @@
 # Summary of redstar/chroma code devel
 
-Updated 11 November 2026 for standalone Chroma MPI support. Earlier sections
+Updated 13 November 2026 for the optimized Redstar native regression. Earlier sections
 retain their recorded validation dates and scope.
 
 Canonical home: redstar_kanoni `devel`, `docs/development-summary.md`. Devel is the regression baseline; no_1pt remains experimental.
 
 The main achievement is a documented, reproducible route from continuum operators through contraction graphs and numerical correlator databases to matrix-element fits. The regression baseline is the **devel chain**, with the fitting repositories on their established main/master branches. The experimental `no_1pt` work and the proposed all-YLM vertex migration are separate from that baseline.
+
+## Optimized contraction pipeline: 13 November 2026
+
+Committed Redstar `6d80a78` now has a fresh full canonical/datalib native check:
+30 passing NPT/CORR cases (925 keys, 4,197 finite values, zero strict failures)
+and three NPT-only cases (six keys, 96 values). All graph and numerical outputs
+match the previous canonical/datalib run byte-for-byte. The full final paired
+sweep uses an explicit 1-GiB CPU permutation cache under the unchanged RSS cap;
+its initial default-cache failure and retry are preserved. Devel remains the
+baseline and no_1pt experimental. See the [qualification and evidence](wick-native-regressions.md).
 
 ## Standalone Chroma MPI runner: 11 November 2026
 

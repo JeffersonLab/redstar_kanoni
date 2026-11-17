@@ -3,6 +3,7 @@
 - [Redstar primer: continuum operators to numerical correlators](redstar-primer.md)
 - [Summary of redstar/chroma code devel](development-summary.md)
 - [Regression status and coverage](regressions.md)
+- [Optimized Redstar 6d80a78: full canonical/datalib native regressions](wick-native-regressions.md)
 - [Standalone run_chroma saved-field workflow](run-chroma.md)
 - [run_chroma devel validation and evidence](run-chroma-validation.md)
 - [run_chroma MPI parscalar validation](run-chroma-mpi-validation.md)

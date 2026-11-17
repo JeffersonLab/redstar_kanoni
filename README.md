@@ -369,6 +369,12 @@ CORR_SUPERB. Cases live separately under `regressions/redstar/` and
 
 ## Development documentation
 
+The [optimized Redstar `6d80a78` full native regression](docs/wick-native-regressions.md)
+passes all 30 active format-4 NPT/CORR cases and three separate NPT-only cases
+on the canonical-derived ADAT/datalib chain. The report records the explicit
+1-GiB CPU cache needed to retain the existing RSS cap and the original failures.
+Devel remains the baseline; no_1pt remains experimental.
+
 The [runner and data cleanup validation](docs/kanoni-cleanup-validation.md) records
 explicit bin-directory selection, output-only runs, the two retired local SDBs,
 and targeted real-tool numerical checks.

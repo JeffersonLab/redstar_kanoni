@@ -1,5 +1,19 @@
 # Regression status and coverage
 
+## Optimized Redstar format-4 sweep: 13 November 2026
+
+Redstar `6d80a78` passes all 30 active native NPT/CORR comparisons (925 keys,
+4,197 finite values, zero strict failures), plus three separate NPT-only cases
+(six keys, 96 values). All 33 graph/NPT outputs and all 30 CORR outputs are
+byte-identical to the prior canonical/datalib run. This is a fresh Redstar build
+against the retained qualified canonical-derived ADAT/datalib stack.
+
+The final full paired sweep uses `SB_CACHEGB_CPU=1` under the unchanged 8192-MiB
+RSS cap after `nucnuc_small` exceeded it with the default cache. Both failures
+are retained; tolerances and physics inputs are unchanged. Devel remains the
+baseline, no_1pt remains experimental, and existing policy deferrals remain.
+See [build qualification, results and reproduction](wick-native-regressions.md).
+
 ## Standalone Chroma MPI check: 11 November 2026
 
 The saved-field devel pion case passed on one and two local MPI ranks with
