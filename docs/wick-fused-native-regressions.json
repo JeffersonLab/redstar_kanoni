@@ -1,0 +1,1266 @@
+{
+  "date": "2026-11-17",
+  "status": "passed",
+  "redstar_commit": "dcccd10432f86eab416522aa602a09cae1c0625a",
+  "experimental": true,
+  "baseline": "devel remains unchanged",
+  "historical_comparison": "6d80a78 full canonical/datalib native regression",
+  "provenance": {
+    "redstar_commit": "dcccd10432f86eab416522aa602a09cae1c0625a",
+    "redstar_branch": "devel-rge-wick",
+    "redstar_archive_sha256": "92746a8cdb376b83cb965c9d2f02ed409c680d7c494e9ad38b90cadee53ba8d9",
+    "kanoni_commit": "6db7313733e007fe841259da12001f24dca1b848",
+    "kanoni_status_before": "",
+    "scope": "full experimental format-4 native NPT/CORR suite and separate NPT-only lane; devel baseline and deferrals preserved",
+    "dependency_qualification": {
+      "adat": {
+        "commit": "ebef988aec67947b95b8aa46645c29ebb9a22e35",
+        "status": " M other_libs/filedb\n M other_libs/minuit\n M other_libs/xpath_reader\n"
+      },
+      "datalib": {
+        "commit": "71d6eed1def87b2eb00d499c61ef73424dbb1616",
+        "status": "?? configure~\n"
+      },
+      "colorvec": {
+        "commit": "bab4ff2f050f3b91cf10d2fc394c74aa42faa7c0",
+        "status": "?? configure~\n"
+      },
+      "chroma": {
+        "commit": "0f832d738ee1a512f0b6ea6efffda4e77afc5bd0",
+        "status": ""
+      }
+    },
+    "historical_comparison": "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-6d80a78-native-20261113-001"
+  },
+  "qualification": {
+    "actual_teams": {
+      "1": 1,
+      "8": 8
+    },
+    "compiler_and_link_flags": [
+      "/usr/bin/clang++",
+      "-O1",
+      "-std=c++20",
+      "-Xpreprocessor",
+      "-fopenmp",
+      "-I/opt/homebrew/opt/libomp/include",
+      "-I/opt/homebrew/opt/eigen/include/eigen3",
+      "-I/opt/homebrew/opt/gmp/include",
+      "-isysroot",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "-I/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/include",
+      "-I/Users/admin/Downloads/macos-datalib-reorg/install/colorvec-no1pt-reorg-002/include",
+      "-I/Users/admin/Downloads/macos-datalib-reorg/install/datalib-no1pt-reorg-002/include",
+      "-I/Users/admin/Downloads/macos-datalib-reorg/install/xpath_reader/include",
+      "-I/opt/homebrew/opt/libxml2/include/libxml2",
+      "-I/Users/admin/Downloads/macos-datalib-reorg/install/adat-no1pt-reorg-002/include",
+      "-I/Users/admin/Downloads/redstar_kanoni.devel/runs/no1pt-clean-20261103-002/install/superbblas/include",
+      "-DUSE_SUPERBBLAS",
+      "-D_USE_OPENBLAS",
+      "-I/Users/admin/Downloads/redstar_kanoni.devel/runs/no1pt-clean-20261103-002/install/hadron/include",
+      "-I/Users/admin/Downloads/redstar_kanoni.devel/runs/no1pt-clean-20261103-002/install/tensor/include",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/omp.cc",
+      "-o",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/omp",
+      "-L/opt/homebrew/opt/libomp/lib",
+      "-Wl,-rpath,/opt/homebrew/opt/libomp/lib",
+      "-lomp",
+      "-framework",
+      "Accelerate",
+      "-isysroot",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "-L/Users/admin/Downloads/macos-datalib-reorg/install/datalib-no1pt-reorg-002/lib",
+      "-L/Users/admin/Downloads/macos-datalib-reorg/install/adat-no1pt-reorg-002/lib",
+      "-L/Users/admin/Downloads/redstar_kanoni.devel/runs/no1pt-clean-20261103-002/install/superbblas/lib",
+      "-L/Users/admin/Downloads/redstar_kanoni.devel/runs/no1pt-clean-20261103-002/install/hadron/lib",
+      "-L/Users/admin/Downloads/macos-datalib-reorg/install/colorvec-no1pt-reorg-002/lib",
+      "-L/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/lib",
+      "-lredstar",
+      "-lcolorvec",
+      "-ladat",
+      "-lfiledb",
+      "-lfilehash",
+      "-lXPathReader",
+      "-lxmlWriter",
+      "-lMinuit2Base",
+      "-L/opt/homebrew/opt/libxml2/lib",
+      "-lxml2",
+      "-L/usr/lib",
+      "-lz",
+      "-L/opt/homebrew/opt/icu4c@76/lib",
+      "-licuuc",
+      "-liconv",
+      "-ldatalib_serial",
+      "-L/opt/homebrew/opt/libxml2/lib",
+      "-lxml2",
+      "-L/usr/lib",
+      "-lz",
+      "-L/opt/homebrew/opt/icu4c@76/lib",
+      "-licuuc",
+      "-liconv",
+      "-L/opt/homebrew/opt/libomp/lib",
+      "-Wl,-rpath,/opt/homebrew/opt/libomp/lib",
+      "-lomp",
+      "-L/opt/homebrew/opt/gmp/lib",
+      "-lgmpxx",
+      "-lgmp",
+      "-lsuperbblas",
+      "-lhadron",
+      "-L/Users/admin/Downloads/redstar_kanoni.devel/runs/no1pt-clean-20261103-002/install/tensor/lib",
+      "-ltensor",
+      "-L/opt/homebrew/opt/libomp/lib",
+      "-Wl,-rpath,/opt/homebrew/opt/libomp/lib",
+      "-lomp",
+      "-framework",
+      "Accelerate",
+      "-isysroot",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "-L/opt/homebrew/opt/gmp/lib",
+      "-lgmpxx",
+      "-lgmp",
+      "-framework",
+      "Accelerate",
+      "-L/opt/homebrew/opt/gmp/lib",
+      "-lgmpxx",
+      "-lgmp",
+      "-L/opt/homebrew/opt/gmp/lib",
+      "-lgmpxx",
+      "-lgmp",
+      "-L/opt/homebrew/opt/gmp/lib",
+      "-lgmpxx",
+      "-lgmp",
+      "-L/opt/homebrew/opt/gmp/lib",
+      "-lgmpxx",
+      "-lgmp",
+      "-L/opt/homebrew/opt/libomp/lib",
+      "-Wl,-rpath,/opt/homebrew/opt/libomp/lib",
+      "-lomp",
+      "-framework",
+      "Accelerate",
+      "-isysroot",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk"
+    ],
+    "program_sha256": {
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin/redstar_corr_graph": "2ecda1597b4bd1845ea4044a53ce7c44d245c00efd8461cca0a8e74137d0c52f",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin/redstar_npt": "196418534931ebb041a7e2596ab08e6e65234ea53031df42b88c440e0282b0a5",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin/view_corr_graph": "f6488de202cdb0fe645498a3a76fb298e0f0dc11d1b4c01146ab8aa0b2c001d6",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin/extract_ops_util": "4a30995ca5e114eb12f0b1686a7531799c7c09913a9812a3470126c905d22907"
+    },
+    "runtime_libraries": {
+      "redstar_corr_graph": "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin/redstar_corr_graph:\n\t/opt/homebrew/opt/libomp/lib/libomp.dylib (compatibility version 5.0.0, current version 5.0.0)\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)\n\t/opt/homebrew/opt/libxml2/lib/libxml2.2.dylib (compatibility version 16.0.0, current version 16.5.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/opt/homebrew/opt/icu4c@76/lib/libicuuc.76.dylib (compatibility version 76.0.0, current version 76.1.0)\n\t/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)\n\t/opt/homebrew/opt/gmp/lib/libgmpxx.4.dylib (compatibility version 12.0.0, current version 12.0.0)\n\t/opt/homebrew/opt/gmp/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)\n",
+      "redstar_npt": "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin/redstar_npt:\n\t/opt/homebrew/opt/libomp/lib/libomp.dylib (compatibility version 5.0.0, current version 5.0.0)\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)\n\t/opt/homebrew/opt/libxml2/lib/libxml2.2.dylib (compatibility version 16.0.0, current version 16.5.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/opt/homebrew/opt/icu4c@76/lib/libicuuc.76.dylib (compatibility version 76.0.0, current version 76.1.0)\n\t/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)\n\t/opt/homebrew/opt/gmp/lib/libgmpxx.4.dylib (compatibility version 12.0.0, current version 12.0.0)\n\t/opt/homebrew/opt/gmp/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)\n",
+      "view_corr_graph": "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin/view_corr_graph:\n\t/opt/homebrew/opt/libomp/lib/libomp.dylib (compatibility version 5.0.0, current version 5.0.0)\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)\n\t/opt/homebrew/opt/libxml2/lib/libxml2.2.dylib (compatibility version 16.0.0, current version 16.5.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/opt/homebrew/opt/icu4c@76/lib/libicuuc.76.dylib (compatibility version 76.0.0, current version 76.1.0)\n\t/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)\n\t/opt/homebrew/opt/gmp/lib/libgmpxx.4.dylib (compatibility version 12.0.0, current version 12.0.0)\n\t/opt/homebrew/opt/gmp/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)\n",
+      "extract_ops_util": "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin/extract_ops_util:\n\t/opt/homebrew/opt/libomp/lib/libomp.dylib (compatibility version 5.0.0, current version 5.0.0)\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)\n\t/opt/homebrew/opt/libxml2/lib/libxml2.2.dylib (compatibility version 16.0.0, current version 16.5.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/opt/homebrew/opt/icu4c@76/lib/libicuuc.76.dylib (compatibility version 76.0.0, current version 76.1.0)\n\t/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)\n\t/opt/homebrew/opt/gmp/lib/libgmpxx.4.dylib (compatibility version 12.0.0, current version 12.0.0)\n\t/opt/homebrew/opt/gmp/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)\n"
+    },
+    "installed_redstar_config_sha256": "c68b3033ee02c88de8a296b97db2c66b64c848185d9818959d9812044acc74c0",
+    "make_check": "passed",
+    "source_commit": "dcccd10432f86eab416522aa602a09cae1c0625a",
+    "linked_archive_sha256": {
+      "/opt/homebrew/opt/libomp/lib/libomp.a": "67f37a6e9397d74c29c817c56c08d4a04d02e39bc0bc8cc754a193f42e05d7ff",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/lib/libredstar.a": "82e975e74fbacb1d30f89190c4fd99182801109e01f66994c017be48cecabb10",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/colorvec-no1pt-reorg-002/lib/libcolorvec.a": "9fb0d8acd76ca3230c1278a4ce37a52136c44ed18174dcac03f7cb28b73f991a",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/adat-no1pt-reorg-002/lib/libadat.a": "b3a19ff66ef92e59490cb345c4c330792a8c166f37da20cd0a1fae1996ca91b5",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/adat-no1pt-reorg-002/lib/libfiledb.a": "0f20a10e5daf58e12849e2395474b205ba55537f16f1edd0df68a7095563c71a",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/adat-no1pt-reorg-002/lib/libfilehash.a": "a29760869a5562398fec029e9ef1b8c5c289a54111fae7619ad7c879b0e691f5",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/adat-no1pt-reorg-002/lib/libXPathReader.a": "0ba5cd3750c8bc976a80a3ec1be2076a9aea4cb5749772c5fd110944db906992",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/adat-no1pt-reorg-002/lib/libxmlWriter.a": "df87321a0e79182741944ef4b47060e2c635b61771b370666e72afe315b9b95e",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/adat-no1pt-reorg-002/lib/libMinuit2Base.a": "691f71a196f673b261072c7ac4017a3b3bea1241b6b4d2983b391bd316c962e1",
+      "/opt/homebrew/opt/icu4c@76/lib/libicuuc.a": "96a7bcce3c98d22d75384c74efe6f6d6d264019e1b9b87a701165ef09ec0c864",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/datalib-no1pt-reorg-002/lib/libdatalib_serial.a": "20a14d23f966e6deae984884578faf71ed4d4998e6a77e2530b13d82bfafe9c1",
+      "/opt/homebrew/opt/gmp/lib/libgmpxx.a": "36b62b36ed326eec8d8bc2abf6087d7e01e756270ec9b354666864865e80b542",
+      "/opt/homebrew/opt/gmp/lib/libgmp.a": "a41cc2b25b6b7d261aa43b80f9d0674ccfd90a583d74d79fd28bcfa596a816cd",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/no1pt-clean-20261103-002/install/superbblas/lib/libsuperbblas.a": "32abf693d0fc079e2601e44dfc68ff037349411bc84e7136460243b9cd9d689f",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/no1pt-clean-20261103-002/install/hadron/lib/libhadron.a": "23bd1d871aa9c0f5daf61893e758e17aac46e578ed5a13c6f7c0c43b2d9effdc",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/no1pt-clean-20261103-002/install/tensor/lib/libtensor.a": "9f4f505d86c7b251dc4f6cf45a289388f5c0f9127c4228472d033a213b2d6fad"
+    }
+  },
+  "summary": {
+    "paired_cases": 30,
+    "paired_keys": 925,
+    "paired_finite_complex_values": 4197,
+    "strict_failures": 0,
+    "maximum_absolute_difference": 1.2195766457225513e-13,
+    "comparison_CG_solves": 0,
+    "npt_only_cases": 3,
+    "npt_only_keys": 6,
+    "npt_only_finite_complex_values": 96,
+    "graph_binaries_byte_identical_to_6d80a78": 33,
+    "npt_databases_byte_identical_to_6d80a78": 33,
+    "corr_databases_byte_identical_to_6d80a78": 30,
+    "fused_path_cases": 33,
+    "fallback_cases": 0
+  },
+  "numerical_gate": {
+    "relative_tolerance": 1e-09,
+    "absolute_floor": "1e-12 * max(reference_global_max, 1e-30)",
+    "exact_keys_and_shapes": true,
+    "full_finite_readback": true
+  },
+  "audit": {
+    "status": "passed",
+    "paired": {
+      "passed": 30,
+      "deferred": [
+        "ff_3pt",
+        "fsq_3pt",
+        "glue",
+        "tetra_F27_S2"
+      ],
+      "keys": 925,
+      "values": 4197,
+      "cases": [
+        {
+          "case": "pion",
+          "keys": 3,
+          "graph_count": 1,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 48,
+          "failures": 0,
+          "max_abs_error": 9.041133121840199e-15,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 48,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 48,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "1pt",
+          "keys": 3,
+          "graph_count": 13,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 48,
+          "failures": 0,
+          "max_abs_error": 8.61689244180633e-18,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 48,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 48,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "33",
+          "keys": 1,
+          "graph_count": 4446,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 7.236496387882353e-16,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "3pi",
+          "keys": 3,
+          "graph_count": 6775,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 48,
+          "failures": 0,
+          "max_abs_error": 1.2195766457225513e-13,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 48,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 48,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "a0.d3",
+          "keys": 324,
+          "graph_count": 15988,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 1296,
+          "failures": 0,
+          "max_abs_error": 4.647936526787833e-20,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 1296,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 1296,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "a1_rhopi",
+          "keys": 1,
+          "graph_count": 66,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 3.433114405811818e-15,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "d",
+          "keys": 1,
+          "graph_count": 144,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 3.6638411145107034e-16,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "delta_J1o2m",
+          "keys": 1,
+          "graph_count": 6,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 1.1150912609939193e-16,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "eta8eta8_F8",
+          "keys": 1,
+          "graph_count": 2,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 1.4202500883305642e-15,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "eta_eta_3pt",
+          "keys": 1,
+          "graph_count": 0,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 1,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 0.0,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 1,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "h8",
+          "keys": 4,
+          "graph_count": 3504,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 64,
+          "failures": 0,
+          "max_abs_error": 6.492617718943368e-15,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 64,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 64,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "hard.1_tslice.ini",
+          "keys": 529,
+          "graph_count": 3969,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 2116,
+          "failures": 0,
+          "max_abs_error": 2.581623557302228e-19,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 2116,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 2116,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "nuc",
+          "keys": 1,
+          "graph_count": 2,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 2.220446049250313e-16,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "nuc.p100",
+          "keys": 2,
+          "graph_count": 4,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 14,
+          "failures": 0,
+          "max_abs_error": 2.120695015012297e-16,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 14,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 14,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "nuc_gA",
+          "keys": 1,
+          "graph_count": 6,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 7,
+          "failures": 0,
+          "max_abs_error": 1.4267046007789674e-17,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 7,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 7,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "nuc_nuc_3pt",
+          "keys": 1,
+          "graph_count": 9,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 1,
+          "prior_npt_unevaluable_graphs": 1,
+          "npt_zero_channels": 0,
+          "values": 7,
+          "failures": 0,
+          "max_abs_error": 4.1777673608052095e-17,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 7,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 7,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "nuc_nuc_ax_3pt",
+          "keys": 4,
+          "graph_count": 24,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 28,
+          "failures": 0,
+          "max_abs_error": 8.725934980155604e-17,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 28,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 28,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "nuc_nuc_proj_3pt",
+          "keys": 1,
+          "graph_count": 6,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 7,
+          "failures": 0,
+          "max_abs_error": 2.6196744905295746e-19,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 7,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 7,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "nucnuc_small",
+          "keys": 2,
+          "graph_count": 8804,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 8,
+          "failures": 0,
+          "max_abs_error": 7.983969392533412e-17,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 8,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 8,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "nucpi",
+          "keys": 1,
+          "graph_count": 10,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 3.53916334140154e-17,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "nucpi_I3o2",
+          "keys": 1,
+          "graph_count": 208,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 3.332294980281256e-17,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "nucpi_J1o2m",
+          "keys": 1,
+          "graph_count": 6,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 2.5086874334455788e-17,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "nucpi_nucpi_J1o2m",
+          "keys": 2,
+          "graph_count": 75,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 32,
+          "failures": 0,
+          "max_abs_error": 2.7755575615628914e-15,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 32,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 32,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "pi",
+          "keys": 1,
+          "graph_count": 1,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 1.2600130452682744e-15,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "pi_pi_3pt",
+          "keys": 1,
+          "graph_count": 2,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 6,
+          "failures": 0,
+          "max_abs_error": 2.9326576526939265e-16,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 6,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 6,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "pion_3pt",
+          "keys": 1,
+          "graph_count": 2,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 7,
+          "failures": 0,
+          "max_abs_error": 3.0184188481996443e-16,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 7,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 7,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "pipi_i1",
+          "keys": 1,
+          "graph_count": 4,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "failures": 0,
+          "max_abs_error": 3.0201331455116262e-15,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "psi",
+          "keys": 2,
+          "graph_count": 2,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 32,
+          "failures": 0,
+          "max_abs_error": 4.012085879858621e-15,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 32,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 32,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "rho",
+          "keys": 3,
+          "graph_count": 3,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 48,
+          "failures": 0,
+          "max_abs_error": 1.2440853988058506e-14,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 48,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 48,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        },
+        {
+          "case": "rho_rho_3pt",
+          "keys": 27,
+          "graph_count": 20829,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 189,
+          "failures": 0,
+          "max_abs_error": 6.073553092204933e-16,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 189,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "corr_zero_channels": 0,
+          "CG_solves": 0,
+          "corr_byte_identical": true,
+          "corr_vs_historical": {
+            "values": 189,
+            "failures": 0,
+            "max_abs_error": 0.0
+          },
+          "relative_only_diagnostic_flagged": false
+        }
+      ]
+    },
+    "npt_only": {
+      "passed": 3,
+      "deferred": [],
+      "keys": 6,
+      "values": 96,
+      "cases": [
+        {
+          "case": "fsq_3pt",
+          "keys": 2,
+          "graph_count": 3,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 2,
+          "prior_npt_unevaluable_graphs": 2,
+          "npt_zero_channels": 0,
+          "values": 32,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 32,
+            "failures": 0,
+            "max_abs_error": 0.0
+          }
+        },
+        {
+          "case": "glue",
+          "keys": 1,
+          "graph_count": 2,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 16,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 16,
+            "failures": 0,
+            "max_abs_error": 0.0
+          }
+        },
+        {
+          "case": "tetra_F27_S2",
+          "keys": 3,
+          "graph_count": 4,
+          "fake_data": false,
+          "npt_unevaluable_graphs": 0,
+          "prior_npt_unevaluable_graphs": 0,
+          "npt_zero_channels": 0,
+          "values": 48,
+          "fused_path_used": true,
+          "graph_byte_identical": true,
+          "npt_byte_identical": true,
+          "npt_vs_historical": {
+            "values": 48,
+            "failures": 0,
+            "max_abs_error": 0.0
+          }
+        }
+      ]
+    },
+    "fully_deferred": [
+      "ff_3pt"
+    ],
+    "policy_sha256": "d9fbaf27fcec9af356976e23a00d2b5cb9f785fd433b1a07926f6c18f72b50df",
+    "devel_and_kanoni_status_match": true,
+    "runtime_resource_settings": {
+      "SB_CACHEGB_CPU": "1 for final paired sweep; default for NPT-only",
+      "REDSTAR_SB_MEM_GB": "2",
+      "RSS_cap_MiB": 8192
+    },
+    "preserved_failed_attempts": [],
+    "compressed_diagnostics": [
+      {
+        "archive": "paired/suite/no_1pt/33/npt.log.gz",
+        "original_bytes": 150260654,
+        "original_sha256": "edc45e89b634391f8242fd71b443c819dbc865b941faa7129f710e8348dbda15",
+        "archive_bytes": 11240976
+      },
+      {
+        "archive": "paired/suite/no_1pt/3pi/npt.log.gz",
+        "original_bytes": 232257991,
+        "original_sha256": "43271895a8d38852a17dd12e2a17c65ce4dbaebabd278d8df8b33488796564bb",
+        "archive_bytes": 17780793
+      },
+      {
+        "archive": "paired/suite/no_1pt/h8/npt.log.gz",
+        "original_bytes": 131158928,
+        "original_sha256": "1875da1dd0a1829ebd1d7660bcdd399fc030c5769f1e5cfd825050d7062b8e8c",
+        "archive_bytes": 13005463
+      },
+      {
+        "archive": "paired/suite/no_1pt/rho_rho_3pt/npt.log.gz",
+        "original_bytes": 639719270,
+        "original_sha256": "3e1a1d7bb507b3383b2e2f7950c4d21e820931a5070d3f9f0895e235154f3d32",
+        "archive_bytes": 48421890
+      }
+    ]
+  },
+  "commands": {
+    "paired": [
+      "/opt/homebrew/bin/python3",
+      "/Users/admin/Downloads/redstar_kanoni.devel/scripts/compare_regression_chains.py",
+      "--dataset",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/native-superb-rsd14-20261101-001",
+      "--output",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/paired/suite",
+      "--disco-dataset",
+      "/Users/admin/Downloads/redstar_kanoni.devel/data/disco-native-direct-20261101-001",
+      "--feature-redstar-bin",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin",
+      "--feature-chroma-bin",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/chroma-no1pt-reorg-001/bin",
+      "--dbutil",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/adat-no1pt-reorg-002/bin/dbutil",
+      "--exporter",
+      "/Users/admin/Downloads/redstar.devel-rge-wick/build/datalib-native-20261107-001/export-correlators",
+      "--chain",
+      "no_1pt",
+      "--qualification",
+      "Committed Redstar dcccd10, freshly built and installed from its Git archive against retained qualified canonical-derived ADAT ebef988 plus standalone datalib 71d6eed, ColorVec bab4ff2, Hadron/tensor dependencies and datalib-linked Chroma 0f832d7. Chroma/dbutil/exporter hashes verified against the previous canonical qualification. Apple Clang/libomp; one worker and one MPI rank; pinned cached native tensors and explicit direct-DISCO supplement; fresh format-4 graphs. No Eloy ADAT chain. Devel remains baseline and no_1pt experimental. Explicit SB_CACHEGB_CPU=1 for paired comparisons, REDSTAR_SB_MEM_GB=2, 8192-MiB RSS cap and unchanged numerical tolerances. No new MPI/GPU, latest-YLM, one-point averaging or on-demand GenProp validation."
+    ],
+    "npt-only": [
+      "/opt/homebrew/bin/python3",
+      "/Users/admin/Downloads/redstar_kanoni.devel/scripts/compare_regression_chains.py",
+      "--dataset",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/native-superb-rsd14-20261101-001",
+      "--output",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/npt-only/suite",
+      "--disco-dataset",
+      "/Users/admin/Downloads/redstar_kanoni.devel/data/disco-native-direct-20261101-001",
+      "--feature-redstar-bin",
+      "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin",
+      "--feature-chroma-bin",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/chroma-no1pt-reorg-001/bin",
+      "--dbutil",
+      "/Users/admin/Downloads/macos-datalib-reorg/install/adat-no1pt-reorg-002/bin/dbutil",
+      "--exporter",
+      "/Users/admin/Downloads/redstar.devel-rge-wick/build/datalib-native-20261107-001/export-correlators",
+      "--chain",
+      "no_1pt",
+      "--qualification",
+      "Committed Redstar dcccd10, freshly built and installed from its Git archive against retained qualified canonical-derived ADAT ebef988 plus standalone datalib 71d6eed, ColorVec bab4ff2, Hadron/tensor dependencies and datalib-linked Chroma 0f832d7. Chroma/dbutil/exporter hashes verified against the previous canonical qualification. Apple Clang/libomp; one worker and one MPI rank; pinned cached native tensors and explicit direct-DISCO supplement; fresh format-4 graphs. No Eloy ADAT chain. Devel remains baseline and no_1pt experimental. Explicit SB_CACHEGB_CPU=1 for paired comparisons, REDSTAR_SB_MEM_GB=2, 8192-MiB RSS cap and unchanged numerical tolerances. No new MPI/GPU, latest-YLM, one-point averaging or on-demand GenProp validation. NPT-only lane retains the previous default CPU cache.",
+      "--npt-only",
+      "--cases",
+      "fsq_3pt",
+      "glue",
+      "tetra_F27_S2"
+    ]
+  },
+  "program_sha256": {
+    "/Users/admin/Downloads/macos-datalib-reorg/install/adat-no1pt-reorg-002/bin/dbutil": "3fd1de5149d01df25aa4053873a2c42f2ddabcaf8938cdb48449bed21c42e3cf",
+    "/Users/admin/Downloads/redstar.devel-rge-wick/build/datalib-native-20261107-001/export-correlators": "947e3877bc56c2579b8389efb4f19066625b26473dc50578839c38555ac5a3c9",
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin/redstar_npt": "196418534931ebb041a7e2596ab08e6e65234ea53031df42b88c440e0282b0a5",
+    "/Users/admin/Downloads/macos-datalib-reorg/install/chroma-no1pt-reorg-001/bin/chroma": "7a817fb5cb59077b0501da36378882fd98c58cdba6b1d57035a2bfd9c46acd43",
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin/redstar_corr_graph": "2ecda1597b4bd1845ea4044a53ce7c44d245c00efd8461cca0a8e74137d0c52f",
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001/install/bin/view_corr_graph": "f6488de202cdb0fe645498a3a76fb298e0f0dc11d1b4c01146ab8aa0b2c001d6"
+  },
+  "data_provenance": {
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/native-superb-rsd14-20261101-001/dataset-manifest.json": "01f7b0f2f9ff8d2863a97e82aa80046110963af5fff595a64bb6a1030098cc19",
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/native-superb-rsd14-20261101-001/colorvec.mod": "5aadbfe5573a70a0abaad4ba868085e8246dc7ff3c3080820970fd426e43b2ce",
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/native-superb-rsd14-20261101-001/meson.sbt": "96a546300769e06eb15d0d7bfab95855ef9eacde4755ba56038699ac689eacb6",
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/native-superb-rsd14-20261101-001/prop-U0.05.sbt": "312493548ae5c93bb954f2b580cb6c5ff39f377d390e602f1a7dc87c27898c6c",
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/native-superb-rsd14-20261101-001/prop-U0.1.sbt": "cd241ee7740816ae74d6e397c4798973db17ff597f3d58ae5c6f8759d5c8957d",
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/native-superb-rsd14-20261101-001/prop-U0.2.sbt": "ed2db91bf252a6f420001389eefa4cb9224b288f8cc56e610a09bf52020dee93",
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/native-superb-rsd14-20261101-001/genprop-U0.05.sbt": "ba6ac2f77f8ff1bea76079e52f94c435b4c9f248449a99a6ce5c15bc4f0a3eca",
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/native-superb-rsd14-20261101-001/genprop-U0.1.sbt": "40774ca534ecdd5f9b0fe02f4ca0a2c47881effcc31b72f2e020e8f5e9100f15",
+    "/Users/admin/Downloads/redstar_kanoni.devel/runs/native-superb-rsd14-20261101-001/baryon.sbt": "a9e3c0f390fa000911f8aa5ba6d6ed12a28d3e133e29963e6524ad0ac7d74b26"
+  },
+  "disco_provenance": {
+    "/Users/admin/Downloads/redstar_kanoni.devel/data/disco-native-direct-20261101-001/dataset-manifest.json": "dad89112a2c92f29503703b7167543dfedc390c901fd1a91241539ae87f5b968",
+    "/Users/admin/Downloads/redstar_kanoni.devel/data/disco-native-direct-20261101-001/disco.sdb": "87a867c876e94f6e67b37097c0744c4b2d184f3f2e5e5a236e1c526e623a03be"
+  },
+  "evidence_directory": "/Users/admin/Downloads/redstar_kanoni.devel/runs/wick-dcccd10-native-20261117-001",
+  "independent_audit_sha256": "363f9b003d5215909188c29dea248664108f6c383f58b2be143a067564e2ff40",
+  "limits": [
+    "Only Redstar freshly rebuilt; qualified canonical-derived ADAT/datalib, Hadron, tensor, ColorVec and Chroma artifacts retained",
+    "one CPU worker and one MPI rank; cached tensors and zero comparison CG solves",
+    "no new full-lattice one-point averaging, on-demand GenProp, multi-rank MPI/GPU, latest-YLM or ensemble-physics validation",
+    "four CORR deferrals and one full NPT deferral preserved"
+  ]
+}

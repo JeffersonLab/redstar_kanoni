@@ -1,5 +1,17 @@
 # Regression status and coverage
 
+## Fused remapping format-4 sweep: 17 November 2026
+
+Freshly built Redstar `dcccd10` passes all 30 active native NPT/CORR cases
+(925 keys, 4,197 finite complex values, zero strict failures) and three separate
+NPT-only cases (six keys, 96 values). All 33 fresh graphs/NPT databases and all
+30 CORR databases are byte-identical to the preceding `6d80a78` canonical/datalib
+run. The fused path executes in every graph case, with no fallback. Both lanes
+passed without retries, using the already qualified paired-suite CPU-cache
+setting and unchanged tolerances, RSS cap, physics inputs and policy deferrals.
+Devel remains the baseline and no_1pt experimental. See the
+[full qualification, audit and reproduction](wick-fused-native-regressions.md).
+
 ## Optimized Redstar format-4 sweep: 13 November 2026
 
 Redstar `6d80a78` passes all 30 active native NPT/CORR comparisons (925 keys,

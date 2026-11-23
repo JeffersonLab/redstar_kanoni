@@ -369,6 +369,12 @@ CORR_SUPERB. Cases live separately under `regressions/redstar/` and
 
 ## Development documentation
 
+The [fused remapping `dcccd10` native regression](docs/wick-fused-native-regressions.md)
+passes all 30 active format-4 NPT/CORR cases and three separate NPT-only cases
+on the canonical-derived ADAT/datalib chain. All graph and numerical outputs
+are byte-identical to the preceding `6d80a78` run; tolerances and policy
+are unchanged. Devel remains the baseline and no_1pt experimental.
+
 The [optimized Redstar `6d80a78` full native regression](docs/wick-native-regressions.md)
 passes all 30 active format-4 NPT/CORR cases and three separate NPT-only cases
 on the canonical-derived ADAT/datalib chain. The report records the explicit

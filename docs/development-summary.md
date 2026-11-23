@@ -1,11 +1,21 @@
 # Summary of redstar/chroma code devel
 
-Updated 13 November 2026 for the optimized Redstar native regression. Earlier sections
+Updated 17 November 2026 for the fused remapping native regression. Earlier sections
 retain their recorded validation dates and scope.
 
 Canonical home: redstar_kanoni `devel`, `docs/development-summary.md`. Devel is the regression baseline; no_1pt remains experimental.
 
 The main achievement is a documented, reproducible route from continuum operators through contraction graphs and numerical correlator databases to matrix-element fits. The regression baseline is the **devel chain**, with the fitting repositories on their established main/master branches. The experimental `no_1pt` work and the proposed all-YLM vertex migration are separate from that baseline.
+
+## Fused remapping regression: 17 November 2026
+
+Redstar `dcccd10` passes a fresh full canonical/datalib native suite: 30 paired
+NPT/CORR cases (925 keys, 4,197 finite values, zero strict failures) and three
+NPT-only cases (six keys, 96 values). All graph and numerical outputs match
+`6d80a78` byte-for-byte. The fused path executes in all 33 graph cases without
+fallback. The qualified cache settings, tolerances and deferrals are unchanged;
+devel remains the baseline and no_1pt experimental. See the
+[build qualification and independent audit](wick-fused-native-regressions.md).
 
 ## Optimized contraction pipeline: 13 November 2026
 
