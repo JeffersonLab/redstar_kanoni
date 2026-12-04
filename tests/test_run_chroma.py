@@ -19,8 +19,8 @@ class ChromaRunnerTests(unittest.TestCase):
         self.home = Path(temporary.name).resolve()
         self.repo = self.home / 'repo'
         shutil.copytree(BASE / 'scripts', self.repo / 'scripts')
-        shutil.copyfile(BASE / 'run_chroma.csh', self.repo / 'run_chroma.csh')
-        (self.repo / 'run_chroma.csh').chmod(0o755)
+        shutil.copyfile(BASE / 'run_chroma.sh', self.repo / 'run_chroma.sh')
+        (self.repo / 'run_chroma.sh').chmod(0o755)
         self.inputs = self.repo / 'inputs'
         self.inputs.mkdir()
         self.data = self.repo / 'data'
@@ -89,7 +89,7 @@ print('PASS: squared error=0')
         path.chmod(0o755)
 
     def run_job(self, *extra, env=None, cwd=None, output_name='result'):
-        command = [str(self.repo / 'run_chroma.csh'), str(self.chroma), '--graph-input', str(self.graph),
+        command = [str(self.repo / 'run_chroma.sh'), str(self.chroma), '--graph-input', str(self.graph),
                    '--gauge-importer', str(self.importer), '--memory-limit-mb', '0',
                    '--output', str(self.home / output_name), *extra]
         return subprocess.run(command, cwd=cwd or self.home, env=env or self.env, capture_output=True, text=True)
@@ -114,7 +114,7 @@ print('PASS: squared error=0')
         self.assertEqual({p: p.read_bytes() for p in sources}, before)
 
     def test_default_output_directory_with_explicit_relative_inputs(self):
-        result = subprocess.run([str(self.repo / 'run_chroma.csh'), 'inputs/chroma.xml',
+        result = subprocess.run([str(self.repo / 'run_chroma.sh'), 'inputs/chroma.xml',
                                  '--graph-input', 'inputs/graph.xml', '--gauge-importer', str(self.importer),
                                  '--memory-limit-mb', '0'], cwd=self.repo, env=self.env,
                                 capture_output=True, text=True)
@@ -193,7 +193,7 @@ print('PASS: squared error=0')
         self.assertFalse((self.home / 'result/chroma.log').exists())
 
     def test_auto_build_requires_config_in_the_selected_chroma_bin(self):
-        result = subprocess.run([str(self.repo / 'run_chroma.csh'), str(self.chroma),
+        result = subprocess.run([str(self.repo / 'run_chroma.sh'), str(self.chroma),
                                  '--graph-input', str(self.graph)], cwd=self.home,
                                 env=self.env, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)

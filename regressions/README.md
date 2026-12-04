@@ -14,7 +14,7 @@ that TOML file's directory. Input names retain intermediate dots.
 
 Combined XMLs are development fixtures: corr_graph uses NPointList; npt uses
 ColorVec. Use separate purpose-specific XMLs in production. The runner's graph
-and numerical stages share command/output conventions with run_colorvec.csh.
+and numerical stages share command/output conventions with run_colorvec.sh.
 
 Baselines are generated only by explicit `--establish`, never by comparison.
 Preserve their original run directories. A clone contains metadata and test

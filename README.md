@@ -7,7 +7,7 @@ Canonical Redstar demos and a sandbox for new tests.
 ```sh
 export REDSTAR_BIN=/path/to/redstar/install/bin
 ./setup-data
-./run_colorvec.csh test_inputs/pion.xml
+./run_colorvec.sh test_inputs/pion.xml
 ```
 
 `setup-data` installs the 16 active checksum-verified SDBs as real files in this
@@ -95,7 +95,7 @@ compatibility aliases. From the checkout root use `test_inputs/pipi_i1.xml`, for
 example:
 
 ```sh
-./run_colorvec.csh test_inputs/pipi_i1.xml
+./run_colorvec.sh test_inputs/pipi_i1.xml
 ```
 
 When invoking the runner from another directory, pass the full input path, such
@@ -130,7 +130,7 @@ Run the saved-field pion example with the new standalone driver:
 ```sh
 export REDSTAR_BIN=/absolute/path/to/redstar/install/bin
 export CHROMA_BIN=/absolute/path/to/chroma/install/bin
-./run_chroma.csh regressions/corr_superb/chroma.xml \
+./run_chroma.sh regressions/corr_superb/chroma.xml \
   --graph-input regressions/direct/pion/graph.xml --threads 1
 ```
 
@@ -168,8 +168,8 @@ vector count, gauge, source origin and time-window consistency.
 
 This repository and its SDB release assets are public. Cloning over HTTPS and
 running `./setup-data` require no GitHub account, token, GitHub CLI, or login.
-Python 3.9 or newer is required; the shell launchers also need tcsh.
-The Python runner can be invoked directly without tcsh.
+Python 3.9 or newer is required; the shell launchers also need Bash.
+The Python runner can be invoked directly without Bash.
 
 The versioned [kanoni-data-v1 release](https://github.com/JeffersonLab/redstar_kanoni/releases/tag/kanoni-data-v1)
 contains all 18 SDB files, the dataset manifest, and SHA-256 checksums. A fresh
@@ -180,7 +180,7 @@ git clone --branch devel https://github.com/JeffersonLab/redstar_kanoni.git
 cd redstar_kanoni
 export REDSTAR_BIN=/path/to/redstar/install/bin
 ./setup-data
-./run_colorvec.csh test_inputs/pion.xml
+./run_colorvec.sh test_inputs/pion.xml
 ```
 
 Git stores the small inputs and manifest, not the large SDBs or LFS pointers.
@@ -291,7 +291,7 @@ python3 scripts/run_regressions.py
 python3 scripts/run_regressions.py --list /path/to/tests.toml --tools /path/to/tools.toml
 python3 scripts/run_regressions.py test_inputs/pipi_i1.xml
 # The ordinary development runner uses the same executable configuration:
-./run_colorvec.csh --tools regressions/tools.toml test_inputs/pipi_i1.xml
+./run_colorvec.sh --tools regressions/tools.toml test_inputs/pipi_i1.xml
 ```
 
 List filenames resolve inside this checkout's `test_inputs`; command-line XML

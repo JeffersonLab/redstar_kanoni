@@ -1,6 +1,6 @@
 # Standalone Chroma CORR_SUPERB
 
-`run_chroma.csh` runs the saved-field CORR_SUPERB workflow: graph generation,
+`run_chroma.sh` runs the saved-field CORR_SUPERB workflow: graph generation,
 graph inspection, matching gauge conversion and ordinary Chroma. It does not
 run Redstar NPT or regenerate color vectors. Use compatible **devel graph-format-3**
 executables; the separate reorg/no_1pt format-4 stack is not interchangeable.
@@ -13,12 +13,12 @@ From the checkout root:
 export REDSTAR_BIN=/absolute/path/to/redstar/install/bin
 export CHROMA_BIN=/absolute/path/to/chroma/install/bin
 
-./run_chroma.csh regressions/corr_superb/chroma.xml \
+./run_chroma.sh regressions/corr_superb/chroma.xml \
   --graph-input regressions/direct/pion/graph.xml \
   --threads 1
 ```
 
-Or use Python directly, without tcsh:
+Or use Python directly, without Bash:
 
 ```sh
 python3 scripts/run_chroma.py regressions/corr_superb/chroma.xml \
@@ -31,7 +31,7 @@ working directory, or absolute paths. From another working directory:
 
 ```sh
 KANONI=/Users/admin/Downloads/redstar_kanoni.devel
-"$KANONI/run_chroma.csh" "$KANONI/regressions/corr_superb/chroma.xml" \
+"$KANONI/run_chroma.sh" "$KANONI/regressions/corr_superb/chroma.xml" \
   --graph-input "$KANONI/regressions/direct/pion/graph.xml" --threads 1
 ```
 
@@ -94,7 +94,7 @@ To reuse a compatible converter instead, including with a custom Chroma bin
 directory that has no `chroma-config`:
 
 ```sh
-./run_chroma.csh regressions/corr_superb/chroma.xml \
+./run_chroma.sh regressions/corr_superb/chroma.xml \
   --graph-input regressions/direct/pion/graph.xml \
   --gauge-importer /absolute/path/to/mod_gauge_to_qio --threads 1
 ```
@@ -145,7 +145,7 @@ export REDSTAR_BIN=/absolute/path/to/devel/redstar/bin
 export CHROMA_BIN=/absolute/path/to/devel/mpi-chroma/bin
 export MPIEXEC=/absolute/path/to/the/matching/mpiexec
 
-./run_chroma.csh regressions/corr_superb/chroma.xml \
+./run_chroma.sh regressions/corr_superb/chroma.xml \
   --graph-input regressions/direct/pion/graph.xml \
   --mpi-ranks 2 --threads 2
 ```
@@ -159,7 +159,7 @@ The same devel graph-format-3 requirement applies to MPI runs.
 For Open MPI, binding can be controlled explicitly:
 
 ```sh
-./run_chroma.csh regressions/corr_superb/chroma.xml \
+./run_chroma.sh regressions/corr_superb/chroma.xml \
   --graph-input regressions/direct/pion/graph.xml \
   --mpi-ranks 2 --threads 2 \
   --mpi-arg=--bind-to --mpi-arg=none

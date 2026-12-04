@@ -193,7 +193,7 @@ generation, gauge conversion and the Chroma invocation while keeping selected
 inputs outside the output directory:
 
 ```sh
-./run_chroma.csh regressions/corr_superb/chroma.xml \
+./run_chroma.sh regressions/corr_superb/chroma.xml \
   --graph-input regressions/direct/pion/graph.xml --threads 1
 ```
 
