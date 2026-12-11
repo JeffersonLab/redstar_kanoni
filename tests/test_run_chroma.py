@@ -44,6 +44,8 @@ class ChromaRunnerTests(unittest.TestCase):
         (self.repo / 'test_inputs/mod-manifest.json').write_text(json.dumps({'files': entries}))
         self.redstar = self.home / 'redstar bin'
         self.chroma_bin = self.home / 'chroma bin'
+        self.datalib = self.home / 'datalib bin'
+        self.datalib.mkdir()
         self.redstar.mkdir()
         self.chroma_bin.mkdir()
         self.executable(self.redstar / 'redstar_corr_graph', '''
@@ -56,7 +58,7 @@ assert not pathlib.Path('graph.xml').exists()
 pathlib.Path('corr_graph.bin').write_bytes(b'graph')
 pathlib.Path(sys.argv[2]).write_text('<GraphReport/>')
 ''')
-        self.executable(self.redstar / 'view_corr_graph', '''
+        self.executable(self.datalib / 'view_corr_graph', '''
 print('Version = 3\\nNumber of corrs = 3\\nNumber of graphs = 3\\nNt_corr = 16\\nLattice size = 4 4 4 16')
 ''')
         self.executable(self.chroma_bin / 'chroma', '''
@@ -80,9 +82,9 @@ pathlib.Path(sys.argv[2]).write_bytes(b'QIO gauge')
 print('PASS: squared error=0')
 ''')
         self.env = dict(os.environ)
-        for name in ('REDSTAR_BIN', 'CHROMA_BIN', 'CHROMA', 'KANONI_DATA_DIR'):
+        for name in ('REDSTAR_BIN', 'DATALIB_BIN', 'CHROMA_BIN', 'CHROMA', 'KANONI_DATA_DIR'):
             self.env.pop(name, None)
-        self.env.update(REDSTAR_BIN=str(self.redstar), CHROMA_BIN=str(self.chroma_bin))
+        self.env.update(DATALIB_BIN=str(self.datalib), REDSTAR_BIN=str(self.redstar), CHROMA_BIN=str(self.chroma_bin))
 
     def executable(self, path, body):
         path.write_text('#!' + sys.executable + '\n' + body)
@@ -143,7 +145,7 @@ print('PASS: squared error=0')
         self.assertFalse((self.repo / 'run_inputs').exists())
 
     def test_missing_bins_cannot_fall_back_to_path_or_legacy_chroma(self):
-        for missing in ('REDSTAR_BIN', 'CHROMA_BIN'):
+        for missing in ('REDSTAR_BIN', 'DATALIB_BIN', 'CHROMA_BIN'):
             with self.subTest(missing=missing):
                 env = dict(self.env, PATH=str(self.redstar) + os.pathsep + str(self.chroma_bin) + os.pathsep + self.env['PATH'], CHROMA=str(self.chroma_bin / 'chroma'))
                 env.pop(missing)
@@ -175,7 +177,7 @@ print('PASS: squared error=0')
         self.assertFalse((self.home / 'result').exists())
 
     def test_wrong_graph_version_stops_before_chroma(self):
-        self.executable(self.redstar / 'view_corr_graph', "print('Version = 4\\nNumber of corrs = 3\\nNumber of graphs = 3\\nNt_corr = 16\\nLattice size = 4 4 4 16')")
+        self.executable(self.datalib / 'view_corr_graph', "print('Version = 4\\nNumber of corrs = 3\\nNumber of graphs = 3\\nNt_corr = 16\\nLattice size = 4 4 4 16')")
         result = self.run_job()
         self.assertNotEqual(result.returncode, 0)
         record = json.loads((self.home / 'result/run.json').read_text())

@@ -68,7 +68,7 @@ class SplitCases(unittest.TestCase):
             binaries=Path(tmp)/'bin';binaries.mkdir()
             for name in ('redstar_corr_graph','view_corr_graph'):
                 (binaries/name).symlink_to(sys.executable)
-            code=workflow.main('graph',[str(ROOT/'regressions/redstar/pion'),'--redstar-bin',str(binaries),'--output',str(run)])
+            code=workflow.main('graph',[str(ROOT/'regressions/redstar/pion'),'--redstar-bin',str(binaries),'--datalib-bin',str(binaries),'--output',str(run)])
             self.assertEqual(code,1)
             self.assertEqual((run/'run.json').read_text(),'preserve me')
 

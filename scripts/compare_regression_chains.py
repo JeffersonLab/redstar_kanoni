@@ -8,7 +8,7 @@ parser=argparse.ArgumentParser(description="Compare devel and experimental no_1p
 for flag in ['dataset','output','dbutil','exporter']:
  parser.add_argument('--'+flag,type=Path,required=True)
 for label in ('baseline','feature'):
- for family in ('redstar','chroma'):
+ for family in ('redstar','chroma','datalib'):
   parser.add_argument('--'+label+'-'+family+'-bin',type=Path,help='absolute '+family+' bin directory for this chain; defaults to '+family.upper()+'_BIN')
 parser.add_argument('--inputs',type=Path,default=r/'regressions/native-superb-v3/inputs')
 parser.add_argument('--disco-dataset',type=Path,help='Validated supplemental native DISCO collection; pinned and read by both chains')
@@ -23,7 +23,7 @@ args=parser.parse_args()
 selected_chains=('devel','no_1pt') if args.chain=='both' else (args.chain,)
 for chain in selected_chains:
  label='baseline' if chain=='devel' else 'feature'
- for family in ('redstar','chroma'):
+ for family in ('redstar','chroma','datalib'):
   directory=getattr(args,label+'_'+family+'_bin')
   if directory is not None and not directory.expanduser().is_absolute():parser.error(label+'_'+family+'_bin must be an absolute bin directory')
 for name,value in vars(args).items():
@@ -37,8 +37,9 @@ from redstar_runtime import run_limited, required_tools
 try:
  for chain in selected_chains:
   label='baseline' if chain=='devel' else 'feature'
-  redstar=required_tools('redstar', ('redstar_corr_graph','view_corr_graph','redstar_npt'), getattr(args,label+'_redstar_bin'))
+  redstar=required_tools('redstar', ('redstar_corr_graph','view_corr_graph','redstar_npt'), getattr(args,label+'_redstar_bin'), datalib_directory=getattr(args,label+'_datalib_bin'))
   setattr(args,label+'_graph_bin',redstar['redstar_corr_graph'].parent)
+  setattr(args,label+'_viewer',redstar['view_corr_graph'])
   setattr(args,label+'_npt',redstar['redstar_npt'])
   setattr(args,label+'_chroma',required_tools('chroma',('chroma',),getattr(args,label+'_chroma_bin'))['chroma'])
 except ValueError as error:parser.error(str(error))
@@ -69,7 +70,7 @@ state['disco_provenance']={str(path):hashlib.sha256(path.read_bytes()).hexdigest
 selected_programs=[args.dbutil,args.exporter]
 for chain in selected_chains:
  label='baseline' if chain=='devel' else 'feature'
- selected_programs += [getattr(args,label+'_npt'),getattr(args,label+'_chroma'),*[getattr(args,label+'_graph_bin')/name for name in ('redstar_corr_graph','view_corr_graph')]]
+ selected_programs += [getattr(args,label+'_npt'),getattr(args,label+'_chroma'),getattr(args,label+'_graph_bin')/'redstar_corr_graph',getattr(args,label+'_viewer')]
 state['program_sha256']={str(path):hashlib.sha256(path.read_bytes()).hexdigest() for path in selected_programs}
 def save():
  tmp=root/'results.tmp';tmp.write_text(json.dumps(state,indent=2)+'\n');tmp.replace(root/'results.json')
@@ -105,7 +106,7 @@ for name in inventory:
    if chain=='no_1pt':node(graph.getroot().find('Param'),'average_1pt_diagrams','false')
    prepare_graph(case,graph,d)
    bindir=args.baseline_graph_bin if chain=='devel' else args.feature_graph_bin
-   execute(d,'graph',[bindir/'redstar_corr_graph','graph.xml','graph.out.xml'],entry);execute(d,'view',[bindir/'view_corr_graph','corr_graph.bin'],entry)
+   execute(d,'graph',[bindir/'redstar_corr_graph','graph.xml','graph.out.xml'],entry);execute(d,'view',[args.baseline_viewer if chain=='devel' else args.feature_viewer,'corr_graph.bin'],entry)
    expected=3 if chain=='devel' else 4
    if 'Version = '+str(expected) not in (d/'view.log').read_text():raise RuntimeError('Wrong graph format for chain')
    nt=numerical(name,d,chain)

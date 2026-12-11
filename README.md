@@ -2,6 +2,11 @@
 
 Canonical Redstar demos and a sandbox for new tests.
 
+This checkout's working branch is `rge/devel-datalib-reorg`, paired with the
+matching branches in `chromaform.devel-datalib-reorg`. The wick branch is
+experimental. Historical regression results retain their recorded branch and
+build qualifications.
+
 ## Quick start
 
 ```sh
@@ -52,8 +57,11 @@ setenv REDSTAR_BIN /path/to/redstar/install/bin
 setenv CHROMA_BIN /path/to/chroma/install/bin
 ```
 
-`REDSTAR_BIN` supplies `redstar_corr_graph`, `redstar_npt`, and the matching
-inspection tools. Chroma workflows require `CHROMA_BIN/chroma`. Equivalent
+`REDSTAR_BIN` supplies `redstar_corr_graph` and `redstar_npt`. For reorganized
+builds, set absolute `DATALIB_BIN` for `view_corr_graph` and `dump_corr_graph`.
+The standalone Chroma and split-workflow runners also accept `--datalib-bin`;
+tool TOML files accept `datalib_bin`. Use tools matching the graph format.
+Graph inspection requires an explicit datalib selection; there is no Redstar fallback. Chroma workflows require `CHROMA_BIN/chroma`. Equivalent
 `--redstar-bin` / `--chroma-bin` options or absolute `redstar_bin` / `chroma_bin`
 entries in an explicit tool TOML are accepted. Command-line directories override
 the environment, which overrides TOML. There is no PATH search, sibling-checkout

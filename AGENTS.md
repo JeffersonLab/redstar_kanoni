@@ -7,9 +7,13 @@
   test_inputs/data-manifest.json first.
 - Inspect the branch, working tree and index before editing. Preserve deliberately
   staged changes, operator inventories and deletions; do not reset or bulk-commit
-  unrelated work. The current working branch is devel.
+  unrelated work. The current working branch is rge/devel-datalib-reorg.
 
 ## Baseline, documentation and experimental work
+
+- Use `rge/devel-datalib-reorg` with the matching source branches in the
+  `chromaform.devel-datalib-reorg` workspace. The wick branch is experimental.
+  Retain historical devel/no_1pt regression qualifications as recorded.
 
 - Devel is the regression baseline. Keep no_1pt explicitly experimental, with
   separate matching graph generators, evaluators and output directories. The
@@ -98,7 +102,9 @@
 
 ## Running and validation
 
-- Select absolute REDSTAR_BIN and, for Chroma workflows, CHROMA_BIN directories.
+- Select absolute REDSTAR_BIN and DATALIB_BIN directories and, for Chroma
+  workflows, CHROMA_BIN. Graph inspection tools (`view_corr_graph` and
+  `dump_corr_graph`) come from datalib; do not fall back to Redstar builds.
   CLI bin-directory options and absolute TOML bin entries may override them;
   never search PATH or sibling builds for Redstar/Chroma executables.
 - Set REDSTAR_BIN to one consistent installed Redstar stack; use its matching

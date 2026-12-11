@@ -7,6 +7,7 @@ import time
 import xml.etree.ElementTree as ET
 
 OUTPUT_DATABASE = 'output.sdb1'
+GRAPH_TOOLS = ('view_corr_graph', 'dump_corr_graph')
 STAGES = {'graph': ('redstar_corr_graph', 'graph.out.xml'),
           'numerical': ('redstar_npt', 'npt.out.xml')}
 
@@ -28,21 +29,21 @@ def configured_tools(path):
     tools = load_toml(config)['executables']
     resolved = {}
     for name, value in tools.items():
-        if (name.startswith('redstar_') and name != 'redstar_bin') or name in ('view_corr_graph', 'extract_ops_util', 'chroma'):
+        if (name.startswith('redstar_') and name != 'redstar_bin') or name in ('view_corr_graph', 'dump_corr_graph', 'extract_ops_util', 'chroma'):
             raise ValueError('Select redstar_bin/chroma_bin directories, not individual Redstar/Chroma executables: ' + name)
         location = Path(value).expanduser()
         if not location.is_absolute():
             raise ValueError('Executable configuration paths must be absolute: ' + name)
         resolved[name] = location
-    for family, names in [('redstar', ('redstar_corr_graph', 'redstar_npt', 'view_corr_graph', 'extract_ops_util')),
-                          ('chroma', ('chroma',))]:
+    for family, names in [('redstar', ('redstar_corr_graph', 'redstar_npt', 'extract_ops_util')),
+                          ('chroma', ('chroma',)), ('datalib', GRAPH_TOOLS)]:
         bindir = resolved.pop(family + '_bin', None)
         if bindir is not None:
             resolved.update({name: bindir / name for name in names})
     return resolved
 
 
-def required_tools(family, names, directory=None, configured=None):
+def required_tools(family, names, directory=None, configured=None, datalib_directory=None):
     """Select one explicit absolute bin directory; never search PATH or siblings."""
     variable = family.upper() + '_BIN'
     directory = directory or os.environ.get(variable)
@@ -54,9 +55,19 @@ def required_tools(family, names, directory=None, configured=None):
     if not directory.is_absolute() or not directory.is_dir():
         raise ValueError(variable + ' must select an existing absolute bin directory: ' + str(directory))
     selected = {name: directory / name for name in names}
+    if family == 'redstar':
+        graph_names = tuple(name for name in names if name in GRAPH_TOOLS)
+        graph_directory = datalib_directory or os.environ.get('DATALIB_BIN')
+        if graph_directory is None and configured:
+            graph_directory = next((configured[name].parent for name in graph_names
+                                    if name in configured), None)
+        if graph_names:
+            selected.update(required_tools('datalib', graph_names, graph_directory))
     for executable in selected.values():
         if not executable.is_file() or not os.access(executable, os.X_OK):
-            raise ValueError('Missing executable in ' + variable + ': ' + str(executable))
+            raise ValueError('Missing executable in ' + variable + ': ' + str(executable)
+                             + ('; select DATALIB_BIN for moved graph inspection tools'
+                                if executable.name in GRAPH_TOOLS else ''))
     # Preserve the explicitly selected path even when the executable is a symlink.
     return selected
 

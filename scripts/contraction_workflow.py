@@ -201,6 +201,7 @@ def main(mode, argv=None):
     parser.add_argument('--output',type=Path,help='fresh output directory; default: unique runs/ directory')
     parser.add_argument('--tools',type=Path,help='optional TOML [executables], all paths absolute')
     parser.add_argument('--redstar-bin',type=Path,default=os.environ.get('REDSTAR_BIN'))
+    parser.add_argument('--datalib-bin', type=Path, help='absolute graph inspection bin directory (or DATALIB_BIN)')
     parser.add_argument('--chroma-bin',type=Path,help='absolute Chroma bin directory (or CHROMA_BIN)')
     parser.add_argument('--gauge-importer',type=Path,help='MOD-to-QIO importer for saved-field CORR_SUPERB cases')
     parser.add_argument('--dbutil',type=Path)
@@ -224,7 +225,7 @@ def main(mode, argv=None):
         tools = configured_tools(args.tools) if args.tools else {}
         from redstar_runtime import required_tools
         names = ('redstar_corr_graph', 'view_corr_graph') + (('redstar_npt',) if mode == 'redstar' else ())
-        selected = required_tools('redstar', names, args.redstar_bin, tools)
+        selected = required_tools('redstar', names, args.redstar_bin, tools, args.datalib_bin)
         if mode == 'corr_superb':
             selected.update(required_tools('chroma', ('chroma',), args.chroma_bin, tools))
         def tool(name, override=None):

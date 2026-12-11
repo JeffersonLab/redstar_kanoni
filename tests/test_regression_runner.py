@@ -91,6 +91,38 @@ class ToolDirectoryTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, family.upper()+'_BIN'):
                     runtime.required_tools(family, names)
 
+    def test_separate_datalib_directory_and_precedence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            redstar = Path(tmp)/'redstar'
+            datalib = Path(tmp)/'datalib'
+            redstar.mkdir(); datalib.mkdir()
+            (redstar/'redstar_corr_graph').symlink_to(sys.executable)
+            for name in runtime.GRAPH_TOOLS:
+                (datalib/name).symlink_to(sys.executable)
+            names = ('redstar_corr_graph', *runtime.GRAPH_TOOLS)
+            with patch.dict(os.environ, {'DATALIB_BIN': str(datalib)}, clear=True):
+                selected = runtime.required_tools('redstar', names, redstar)
+                self.assertEqual(selected['view_corr_graph'], datalib/'view_corr_graph')
+                self.assertEqual(selected['dump_corr_graph'], datalib/'dump_corr_graph')
+                with self.assertRaisesRegex(ValueError, 'Missing executable'):
+                    runtime.required_tools('redstar', names, redstar, datalib_directory=redstar)
+            if not HAS_TOML:
+                return
+            config = Path(tmp)/'tools.toml'
+            config.write_text('[executables]\nredstar_bin = "'+str(redstar)+'"\ndatalib_bin = "'+str(datalib)+'"\n')
+            with patch.dict(os.environ, {}, clear=True):
+                selected = runtime.required_tools('redstar', names, configured=runtime.configured_tools(config))
+                self.assertEqual(selected['view_corr_graph'], datalib/'view_corr_graph')
+
+    def test_redstar_viewer_is_never_a_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name in ('redstar_corr_graph', 'view_corr_graph'):
+                (folder/name).symlink_to(sys.executable)
+            with patch.dict(os.environ, {}, clear=True):
+                with self.assertRaisesRegex(ValueError, 'DATALIB_BIN'):
+                    runtime.required_tools('redstar', ('redstar_corr_graph', 'view_corr_graph'), folder)
+
     def test_explicit_directory_wins_and_incomplete_directory_fails(self):
         with tempfile.TemporaryDirectory(prefix='bin path ') as tmp:
             folder=Path(tmp)

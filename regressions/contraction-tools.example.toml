@@ -2,6 +2,8 @@
 # All paths must be absolute. Never mix graph format versions.
 [executables]
 redstar_bin = "/path/to/redstar/install/bin"
+# Graph inspection tools are supplied by datalib.
+datalib_bin = "/path/to/datalib/install/bin"
 dbutil = "/path/to/adat/install/bin/dbutil"
 adat_config = "/path/to/adat/install/bin/adat-config"
 chroma_bin = "/path/to/chroma/install/bin"

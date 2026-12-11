@@ -45,9 +45,17 @@ regression workflow; its seven-sample graphs do not match this pion job.
 
 ## Select executables and data
 
-`REDSTAR_BIN` must contain `redstar_corr_graph` and `view_corr_graph`;
-`CHROMA_BIN` must contain `chroma`. Both must be explicitly selected absolute
-directories. `--redstar-bin` and `--chroma-bin` override the environment.
+`REDSTAR_BIN` must contain `redstar_corr_graph`; `CHROMA_BIN` must contain
+`chroma`. For reorganized builds, select `DATALIB_BIN` containing
+`view_corr_graph` (and `dump_corr_graph` for manual XML inspection):
+
+```sh
+export DATALIB_BIN=/absolute/path/to/datalib/install/bin
+```
+
+All bin directories must be absolute. `--redstar-bin`, `--datalib-bin` and
+`--chroma-bin` override their environment variables. Graph inspection requires a datalib selection; there is no Redstar fallback.
+Use a datalib build compatible with the selected graph format.
 The driver does not search PATH, infer sibling checkouts, or accept the legacy
 `CHROMA` executable variable. An installed executable may itself be a symlink.
 

@@ -168,6 +168,7 @@ def main(argv=None):
     parser.add_argument('input', type=Path, help='explicit Chroma XML path, relative to the caller')
     parser.add_argument('--graph-input', type=Path, required=True, help='explicit graph-only RedstarNPt v14 XML')
     parser.add_argument('--redstar-bin', type=Path, help='absolute bin directory (or REDSTAR_BIN)')
+    parser.add_argument('--datalib-bin', type=Path, help='absolute graph inspection bin directory (or DATALIB_BIN)')
     parser.add_argument('--chroma-bin', type=Path, help='absolute bin directory (or CHROMA_BIN)')
     parser.add_argument('--database-dir', type=Path, default=os.environ.get('KANONI_DATA_DIR'), help='saved MOD home (default: KANONI_DATA_DIR or data/)')
     parser.add_argument('--gauge-importer', type=Path, help='prebuilt compatible MOD-to-QIO converter; otherwise build with CHROMA_BIN/chroma-config')
@@ -184,7 +185,7 @@ def main(argv=None):
         parser.error('threads, timeout and contraction budget must be positive; RSS cap must be nonnegative')
     try:
         source, graph_source = regular_file(args.input), regular_file(args.graph_input)
-        tools = required_tools('redstar', ('redstar_corr_graph', 'view_corr_graph'), args.redstar_bin)
+        tools = required_tools('redstar', ('redstar_corr_graph', 'view_corr_graph'), args.redstar_bin, datalib_directory=args.datalib_bin)
         tools.update(required_tools('chroma', ('chroma',), args.chroma_bin))
         data = (args.database_dir or ROOT / 'data').expanduser().absolute()
         if data.is_symlink() or not data.is_dir():
