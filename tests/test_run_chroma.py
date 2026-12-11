@@ -59,7 +59,7 @@ pathlib.Path('corr_graph.bin').write_bytes(b'graph')
 pathlib.Path(sys.argv[2]).write_text('<GraphReport/>')
 ''')
         self.executable(self.datalib / 'view_corr_graph', '''
-print('Version = 3\\nNumber of corrs = 3\\nNumber of graphs = 3\\nNt_corr = 16\\nLattice size = 4 4 4 16')
+print('Version = 4\\nNumber of corrs = 3\\nNumber of graphs = 3\\nNt_corr = 16\\nLattice size = 4 4 4 16')
 ''')
         self.executable(self.chroma_bin / 'chroma', '''
 import pathlib,sys,xml.etree.ElementTree as E
@@ -177,13 +177,65 @@ print('PASS: squared error=0')
         self.assertFalse((self.home / 'result').exists())
 
     def test_wrong_graph_version_stops_before_chroma(self):
-        self.executable(self.datalib / 'view_corr_graph', "print('Version = 4\\nNumber of corrs = 3\\nNumber of graphs = 3\\nNt_corr = 16\\nLattice size = 4 4 4 16')")
+        self.executable(self.datalib / 'view_corr_graph', "print('Version = 3\\nNumber of corrs = 3\\nNumber of graphs = 3\\nNt_corr = 16\\nLattice size = 4 4 4 16')")
         result = self.run_job()
         self.assertNotEqual(result.returncode, 0)
         record = json.loads((self.home / 'result/run.json').read_text())
         self.assertEqual(record['status'], 'failed')
-        self.assertIn('format 3', record['error'])
+        self.assertIn('format 4', record['error'])
         self.assertEqual([step['stage'] for step in record['commands']], ['graph', 'view'])
+
+    def binary_job(self, *extra, env=None):
+        binary = self.inputs / 'existing graph.bin'
+        binary.write_bytes(b'graph')
+        return subprocess.run([str(self.repo / 'run_chroma.sh'), str(self.chroma),
+                               '--graph-bin', str(binary), '--gauge-importer', str(self.importer),
+                               '--memory-limit-mb', '0', '--output', str(self.home / 'result'), *extra],
+                              cwd=self.home, env=env or self.env, capture_output=True, text=True)
+
+    def binary_inspector(self, *, version='4', lattice='4 4 4 16', nt='16', ensemble='fred', count=3):
+        metadata = '<Correlators><version>'+version+'</version><layout><lattSize>'+lattice+'</lattSize><decayDir>3</decayDir></layout><ensemble>'+ensemble+'</ensemble><Nt_corr>'+nt+'</Nt_corr><CorrGraphMap>'+('<elem/>'*count)+'</CorrGraphMap></Correlators>'
+        self.executable(self.datalib / 'dump_corr_graph',
+                        'from pathlib import Path\nimport sys\nassert Path(sys.argv[1]).read_bytes()==b"graph"\nPath(sys.argv[2]).write_text('+repr(metadata)+')')
+
+    def test_existing_binary_needs_no_redstar_and_preserves_source(self):
+        self.binary_inspector()
+        env = dict(self.env)
+        env.pop('REDSTAR_BIN')
+        shutil.rmtree(self.redstar)
+        result = self.binary_job(env=env)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        record = json.loads((self.home / 'result/run.json').read_text())
+        self.assertEqual(record['graph_input_kind'], 'binary')
+        self.assertEqual(record['graph']['version'], 4)
+        self.assertEqual([x['stage'] for x in record['commands']], ['view', 'gauge-import', 'chroma'])
+        self.assertNotIn('redstar_corr_graph', record['tools'])
+        self.assertFalse((self.home / 'result/graph.out.xml').exists())
+        self.assertFalse((self.repo / 'run_inputs/result/graph.xml').exists())
+        self.assertEqual((self.inputs / 'existing graph.bin').read_bytes(), b'graph')
+        self.assertEqual(record['graph_sha256'], hashlib.sha256(b'graph').hexdigest())
+        self.assertIn('generation physics flags', record['binary_metadata_limits'])
+
+    def test_binary_rejects_wrong_version_geometry_extent_and_ensemble(self):
+        for bad in ({'version':'3'}, {'lattice':'8 4 4 16'}, {'nt':'7'}, {'ensemble':'other'}, {'count':0}):
+            with self.subTest(bad=bad):
+                self.binary_inspector(**bad)
+                result = self.binary_job()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse((self.home / 'result').exists())
+
+    def test_binary_and_xml_options_are_mutually_exclusive(self):
+        result = self.run_job('--graph-bin', str(self.graph))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('not allowed with argument', result.stderr)
+        self.assertFalse((self.home / 'result').exists())
+
+    def test_invalid_binary_inspection_stops_before_run_creation(self):
+        self.executable(self.datalib / 'dump_corr_graph', 'import sys; sys.exit(2)')
+        result = self.binary_job()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Cannot inspect graph binary', result.stderr)
+        self.assertFalse((self.home / 'result').exists())
 
     def test_inexact_gauge_roundtrip_stops_before_chroma(self):
         self.executable(self.importer, "print('PASS: squared error=0.1')")

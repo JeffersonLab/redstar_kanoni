@@ -2,8 +2,8 @@
 
 `run_chroma.sh` runs the saved-field CORR_SUPERB workflow: graph generation,
 graph inspection, matching gauge conversion and ordinary Chroma. It does not
-run Redstar NPT or regenerate color vectors. Use compatible **devel graph-format-3**
-executables; the separate reorg/no_1pt format-4 stack is not interchangeable.
+run Redstar NPT or regenerate color vectors. Use compatible **rge/devel-datalib-reorg graph-format-4**
+executables from the chromaform stack. Format-3 legacy graphs are rejected.
 
 ## Run the supplied pion input
 
@@ -25,8 +25,27 @@ python3 scripts/run_chroma.py regressions/corr_superb/chroma.xml \
   --graph-input regressions/direct/pion/graph.xml --threads 1
 ```
 
+To reuse an existing graph binary instead of generating one:
+
+```sh
+./run_chroma.sh regressions/corr_superb/chroma.xml \
+  --graph-bin /absolute/path/to/corr_graph.bin --threads 1
+```
+
+`--graph-bin` and `--graph-input` are mutually exclusive and one is required.
+Binary mode needs `DATALIB_BIN/view_corr_graph`, `DATALIB_BIN/dump_corr_graph`
+and `CHROMA_BIN/chroma`; it does not need `REDSTAR_BIN`. The binary is inspected
+before creating the run, then copied byte-for-byte into the fresh run as
+`corr_graph.bin`. Its source is unchanged, its checksum is recorded, and graph
+generation is skipped. The runner validates format 4, lattice, decay direction,
+ensemble, time extent and nonempty correlator/graph coverage. The binary does
+not store the generation source origin or physics flags: supply matching
+`t_origin`, `average_1pt_diagrams` and `zeroUnsmearedGraphsP` settings in Chroma.
+These cannot be independently matched to generation settings in binary mode.
+
 The positional input is a **complete Chroma XML**, while `--graph-input` is
-**graph-only RedstarNPt v14 XML**. Pass explicit paths relative to the caller's
+**graph-only RedstarNPt v14 XML**, not a graph binary. In that mode,
+the wrapper generates `corr_graph.bin` before running CORR_SUPERB. Pass explicit paths relative to the caller's
 working directory, or absolute paths. From another working directory:
 
 ```sh
@@ -179,7 +198,7 @@ numerical baseline. Omitting it preserves the existing single-process mode.
 Do not wrap the driver itself in `mpirun`/`mpiexec`; nested rank launches are
 rejected before creating a run.
 
-The driver generates/inspects the graph once. It then compiles a small runtime
+The driver generates or copies the graph and inspects it once. It then compiles a small runtime
 probe through the selected `chroma-config` and verifies MPI/QMP world ranks,
 QDP lattice distribution and an actual OpenMP team on every rank. A separate
 zero-measurement Chroma invocation checks that the **selected binary itself**

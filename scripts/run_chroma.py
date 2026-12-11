@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run standalone devel CORR_SUPERB with the checksum-pinned saved MOD fields."""
+"""Run standalone format-4 CORR_SUPERB with the checksum-pinned saved MOD fields."""
 import argparse
 from copy import deepcopy
 from datetime import datetime
@@ -79,22 +79,30 @@ def verify_mpi_layout(path, ranks):
     return {'logical_size': logical, 'subgrid_size': subgrid, 'ranks': ranks}
 
 
-def prepare_sources(chroma_source, graph_source, data):
+def prepare_sources(chroma_source, graph_source, data, binary_metadata=None):
     """Validate inputs before creating any output; do not alter physics settings."""
     chroma = ET.parse(chroma_source)
-    graph = ET.parse(graph_source)
-    x, g = chroma.getroot(), graph.getroot()
+    graph = ET.parse(graph_source) if binary_metadata is None else None
+    x = chroma.getroot()
+    g = graph.getroot() if graph is not None else None
     measurements = x.findall('Param/InlineMeasurements/elem')
     if x.tag != 'chroma' or [m.findtext('Name') for m in measurements] != ['CORR_SUPERB']:
         raise ValueError('Expected one CORR_SUPERB measurement using saved fields; generated-vector inputs use run_corr_superb.py')
-    if g.tag != 'RedstarNPt' or g.findtext('Param/version') != '14' or g.find('ColorVec') is not None:
-        raise ValueError('Expected graph-only RedstarNPt v14 XML with a root NPointList')
-    points = g.findall('NPointList/elem')
-    if not points or g.findall('.//mom_type'):
-        raise ValueError('Graph selection is empty or uses legacy momentum keys')
+    if g is not None:
+        if g.tag != 'RedstarNPt' or g.findtext('Param/version') != '14' or g.find('ColorVec') is not None:
+            raise ValueError('Expected graph-only RedstarNPt v14 XML with a root NPointList')
+        points = g.findall('NPointList/elem')
+        if not points or g.findall('.//mom_type'):
+            raise ValueError('Graph selection is empty or uses legacy momentum keys')
+    else:
+        if binary_metadata.tag != 'Correlators' or binary_metadata.findtext('version') != '4':
+            raise ValueError('Existing binary requires graph format 4 for rge/devel-datalib-reorg')
+        points = binary_metadata.findall('CorrGraphMap/elem')
+        if not points or binary_metadata.findall('.//mom_type'):
+            raise ValueError('Graph selection is empty or uses legacy momentum keys')
     corr = measurements[0]
     param, named = corr.find('Param'), corr.find('NamedObject')
-    if param is None or named is None or g.find('DBFiles') is None:
+    if param is None or named is None or (g is not None and g.find('DBFiles') is None):
         raise ValueError('Missing CORR_SUPERB Param/NamedObject or graph DBFiles')
     manifest = json.loads((ROOT / 'test_inputs/mod-manifest.json').read_text())
     entries = {e['name']: e for e in manifest['files']}
@@ -105,26 +113,29 @@ def prepare_sources(chroma_source, graph_source, data):
         if path.stat().st_size != entry['bytes'] or digest(path) != entry['sha256']:
             raise ValueError('Saved MOD checksum/size mismatch: ' + str(path))
         verified[str(path)] = {'bytes': entry['bytes'], 'sha256': entry['sha256']}
-    lattice = list(map(int, g.findtext('Param/Layout/lattSize', '').split()))
+    lattice = list(map(int, (g.findtext('Param/Layout/lattSize', '') if g is not None
+                             else binary_metadata.findtext('layout/lattSize', '')).split()))
     chroma_lattice = list(map(int, x.findtext('Param/nrow', '').split()))
     saved_lattice = list(map(int, entries['colorvec.mod']['metadata']['lattSize'].split()))
     if lattice != chroma_lattice or lattice != saved_lattice or lattice != [4, 4, 4, 16]:
         raise ValueError('Graph, Chroma and pinned MOD geometry must all be 4 x 4 x 4 x 16')
-    nt = int(g.findtext('Param/Nt_corr', '0'))
-    origin = int(g.findtext('Param/t_origin', '-1'))
+    nt = int(g.findtext('Param/Nt_corr', '0') if g is not None else binary_metadata.findtext('Nt_corr', '0'))
+    origin = int(g.findtext('Param/t_origin', '-1') if g is not None else param.findtext('t_origin', '-1'))
     vectors = int(param.findtext('num_vecs', '0'))
     if nt < 1 or int(param.findtext('Nt_forward', '0')) != nt:
         raise ValueError('Graph Nt_corr and Chroma Nt_forward must match and be positive')
     if not 0 <= origin < lattice[-1] or int(param.findtext('t_origin', '-1')) != origin:
         raise ValueError('Graph and Chroma source origins must match')
-    if g.findtext('Param/Layout/decayDir') != entries['colorvec.mod']['metadata']['decay_dir']:
+    decay = g.findtext('Param/Layout/decayDir') if g is not None else binary_metadata.findtext('layout/decayDir')
+    if decay != entries['colorvec.mod']['metadata']['decay_dir']:
         raise ValueError('Graph and saved fields have different decay directions')
     if not 1 <= vectors <= int(entries['colorvec.mod']['metadata']['num_vecs']):
         raise ValueError('Chroma vector count exceeds the saved MOD coverage')
-    if g.findtext('Param/ensemble') != param.findtext('ensemble'):
+    ensemble = g.findtext('Param/ensemble') if g is not None else binary_metadata.findtext('ensemble')
+    if ensemble != param.findtext('ensemble'):
         raise ValueError('Graph and Chroma ensemble labels differ')
     for flag in ('average_1pt_diagrams', 'zeroUnsmearedGraphsP'):
-        if param.find(flag) is not None and param.findtext(flag) != g.findtext('Param/' + flag):
+        if g is not None and param.find(flag) is not None and param.findtext(flag) != g.findtext('Param/' + flag):
             raise ValueError('Graph and Chroma physics flag differs: ' + flag)
     if any(n.text == 'true' for n in x.findall('.//fake_data_modeP')):
         raise ValueError('The saved-field runner does not support fake-data mode')
@@ -150,12 +161,12 @@ def prepare_sources(chroma_source, graph_source, data):
             node.text = str(path)
             verified[str(path)] = {'bytes': path.stat().st_size, 'sha256': digest(path)}
     support = []
-    for node in g.findall('DBFiles/proj_op_xmls/elem'):
+    for node in g.findall('DBFiles/proj_op_xmls/elem') if g is not None else ():
         path = regular_file(graph_source.parent / (node.text or '').strip())
         support.append(path)
     expected = {'correlators': len(points), 'time_samples': nt, 'symmetry_zero': False}
     metadata = graph_source.parent / 'case.json'
-    if graph_source.name == 'graph.xml' and metadata.is_file():
+    if g is not None and graph_source.name == 'graph.xml' and metadata.is_file():
         case = json.loads(metadata.read_text())
         if case['correlators'] != len(points) or case['time_samples'] != nt or case['t_origin'] != origin or case['num_vecs'] != vectors:
             raise ValueError('Graph/Chroma coverage differs from the adjacent case.json')
@@ -166,7 +177,9 @@ def prepare_sources(chroma_source, graph_source, data):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', type=Path, help='explicit Chroma XML path, relative to the caller')
-    parser.add_argument('--graph-input', type=Path, required=True, help='explicit graph-only RedstarNPt v14 XML')
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument('--graph-input', type=Path, help='generate a graph from graph-only RedstarNPt v14 XML')
+    selection.add_argument('--graph-bin', type=Path, help='use an existing format-4 corr_graph.bin without graph generation')
     parser.add_argument('--redstar-bin', type=Path, help='absolute bin directory (or REDSTAR_BIN)')
     parser.add_argument('--datalib-bin', type=Path, help='absolute graph inspection bin directory (or DATALIB_BIN)')
     parser.add_argument('--chroma-bin', type=Path, help='absolute bin directory (or CHROMA_BIN)')
@@ -184,14 +197,30 @@ def main(argv=None):
     if min(args.threads, args.timeout, args.contraction_memory_gb) < 1 or args.memory_limit_mb < 0:
         parser.error('threads, timeout and contraction budget must be positive; RSS cap must be nonnegative')
     try:
-        source, graph_source = regular_file(args.input), regular_file(args.graph_input)
-        tools = required_tools('redstar', ('redstar_corr_graph', 'view_corr_graph'), args.redstar_bin, datalib_directory=args.datalib_bin)
+        source, graph_source = regular_file(args.input), regular_file(args.graph_bin or args.graph_input)
+        if args.graph_bin:
+            tools = required_tools('datalib', ('view_corr_graph', 'dump_corr_graph'), args.datalib_bin)
+        else:
+            tools = required_tools('redstar', ('redstar_corr_graph', 'view_corr_graph'), args.redstar_bin, datalib_directory=args.datalib_bin)
         tools.update(required_tools('chroma', ('chroma',), args.chroma_bin))
         data = (args.database_dir or ROOT / 'data').expanduser().absolute()
         if data.is_symlink() or not data.is_dir():
             raise ValueError('Saved MOD home must be a real directory: ' + str(data))
         data = data.resolve()
-        chroma, graph, expected, verified, support = prepare_sources(source, graph_source, data)
+        binary_metadata = None
+        binary_hash = None
+        if args.graph_bin:
+            binary_hash = digest(graph_source)
+            with tempfile.TemporaryDirectory(prefix='inspect-corr-graph-') as temporary:
+                temporary = Path(temporary)
+                inspection_command = [str(tools['dump_corr_graph']), str(graph_source), str(temporary / 'graph.xml')]
+                with (temporary / 'dump.log').open('w') as log:
+                    code = run_limited(inspection_command, cwd=temporary, env=os.environ.copy(), stdout=log,
+                                       timeout=args.timeout, memory_limit_mb=args.memory_limit_mb)
+                if code:
+                    raise ValueError('Cannot inspect graph binary: ' + (temporary / 'dump.log').read_text()[-2000:])
+                binary_metadata = ET.parse(temporary / 'graph.xml').getroot()
+        chroma, graph, expected, verified, support = prepare_sources(source, graph_source, data, binary_metadata)
         importer = args.gauge_importer.expanduser().absolute() if args.gauge_importer else None
         if importer is not None and (not importer.is_file() or not os.access(importer, os.X_OK)):
             raise ValueError('Gauge importer is not executable: ' + str(importer))
@@ -213,8 +242,9 @@ def main(argv=None):
         prepared.mkdir(parents=True)
     except (OSError, ValueError, RuntimeError, ET.ParseError, KeyError, subprocess.SubprocessError) as error:
         parser.error(str(error))
-    record = {'status': 'running', 'mode': 'standalone saved-field devel CORR_SUPERB',
+    record = {'status': 'running', 'mode': 'standalone saved-field format-4 CORR_SUPERB',
               'cwd': str(run), 'source': str(source), 'graph_source': str(graph_source),
+              'graph_input_kind': 'binary' if args.graph_bin else 'xml',
               'data_home': str(data), 'threads': args.threads, 'timeout': args.timeout,
               'memory_limit_mb': args.memory_limit_mb, 'contraction_memory_gb': args.contraction_memory_gb,
               'verified_inputs': verified, 'expected': expected, 'commands': [],
@@ -266,22 +296,29 @@ def main(argv=None):
     save()
     try:
         shutil.copyfile(source, prepared / 'source-chroma.xml')
-        shutil.copyfile(graph_source, prepared / 'source-graph.xml')
-        db = graph.find('DBFiles')
-        projected = deepcopy(db.find('proj_op_xmls'))
-        db.clear()
-        if projected is not None:
-            db.append(projected)
-        for index, (path, node) in enumerate(zip(support, db.findall('proj_op_xmls/elem'))):
-            snapshot = prepared / ('weights-{:03d}.xml'.format(index))
-            shutil.copyfile(path, snapshot)
-            node.text = str(snapshot)
-            record['verified_inputs'][str(path)] = {'bytes': path.stat().st_size, 'sha256': digest(snapshot)}
-        ET.SubElement(db, 'corr_graph_bin').text = 'corr_graph.bin'
-        diagnostic = graph.find('Param/diagnostic_level')
-        if diagnostic is None:
-            diagnostic = ET.SubElement(graph.find('Param'), 'diagnostic_level')
-        diagnostic.text = '0'
+        if graph is not None:
+            shutil.copyfile(graph_source, prepared / 'source-graph.xml')
+            db = graph.find('DBFiles')
+            projected = deepcopy(db.find('proj_op_xmls'))
+            db.clear()
+            if projected is not None:
+                db.append(projected)
+            for index, (path, node) in enumerate(zip(support, db.findall('proj_op_xmls/elem'))):
+                snapshot = prepared / ('weights-{:03d}.xml'.format(index))
+                shutil.copyfile(path, snapshot)
+                node.text = str(snapshot)
+                record['verified_inputs'][str(path)] = {'bytes': path.stat().st_size, 'sha256': digest(snapshot)}
+            ET.SubElement(db, 'corr_graph_bin').text = 'corr_graph.bin'
+            diagnostic = graph.find('Param/diagnostic_level')
+            if diagnostic is None:
+                diagnostic = ET.SubElement(graph.find('Param'), 'diagnostic_level')
+            diagnostic.text = '0'
+        else:
+            shutil.copyfile(graph_source, run / 'corr_graph.bin')
+            if digest(run / 'corr_graph.bin') != binary_hash or digest(graph_source) != binary_hash:
+                raise RuntimeError('Graph binary changed during inspection/copy')
+            record['verified_inputs'][str(graph_source)] = {'bytes': graph_source.stat().st_size, 'sha256': binary_hash}
+            record['binary_metadata_limits'] = 'Source origin and generation physics flags are not stored; caller must supply matching Chroma settings.'
         corr = chroma.find('Param/InlineMeasurements/elem')
         named = corr.find('NamedObject')
         for tag, value in [('corr_graph_file', 'corr_graph.bin'), ('corr_file', 'output.sdb1')]:
@@ -294,18 +331,24 @@ def main(argv=None):
         if xml_report is not None and (xml_report.text or '').strip():
             xml_report.text = 'corr.measurement.xml'
         record['prepared_inputs'] = {}
-        for label, tree in [('graph', graph), ('chroma', chroma)]:
+        for label, tree in ([('graph', graph)] if graph is not None else []) + [('chroma', chroma)]:
             path = prepared / (label + '.xml')
             tree.write(path, encoding='utf-8', xml_declaration=True)
             record['prepared_inputs'][label] = {'path': str(path), 'sha256': digest(path)}
-        record['original_inputs'] = {str(path): digest(path) for path in (prepared / 'source-chroma.xml', prepared / 'source-graph.xml')}
+        originals = [prepared / 'source-chroma.xml']
+        if graph is not None:
+            originals.append(prepared / 'source-graph.xml')
+        record['original_inputs'] = {str(path): digest(path) for path in originals}
+        if binary_hash is not None:
+            record['original_inputs'][str(graph_source)] = binary_hash
         save()
-        execute('graph', [tools['redstar_corr_graph'], prepared / 'graph.xml', 'graph.out.xml'])
-        ET.parse(run / 'graph.out.xml')
+        if graph is not None:
+            execute('graph', [tools['redstar_corr_graph'], prepared / 'graph.xml', 'graph.out.xml'])
+            ET.parse(run / 'graph.out.xml')
         if not (run / 'corr_graph.bin').is_file():
             raise RuntimeError('Graph generator did not produce corr_graph.bin')
         execute('view', [tools['view_corr_graph'], 'corr_graph.bin'])
-        record['graph'] = graph_summary((run / 'view.log').read_text(), expected)
+        record['graph'] = graph_summary((run / 'view.log').read_text(), expected, expected_version=4)
         record['graph_sha256'] = digest(run / 'corr_graph.bin')
         save()
         if mpi is not None:

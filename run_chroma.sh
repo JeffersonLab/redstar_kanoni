@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
-# Standalone saved-field CORR_SUPERB; select REDSTAR_BIN and CHROMA_BIN explicitly.
+# Saved-field format-4 CORR_SUPERB: --graph-input XML or --graph-bin binary.
+# Select DATALIB_BIN and CHROMA_BIN; XML mode also needs REDSTAR_BIN.
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 1
 exec python3 "$script_dir/scripts/run_chroma.py" "$@"

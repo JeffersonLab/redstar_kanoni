@@ -70,7 +70,7 @@ def prepare_graph(case, graph, run):
     graph.write(run/'graph.xml', encoding='utf-8', xml_declaration=True)
 
 
-def graph_summary(text, meta):
+def graph_summary(text, meta, expected_version=3):
     fields = {'version': r'Version = (\d+)', 'correlators': r'Number of corrs = (\d+)',
               'graphs': r'Number of graphs = (\d+)', 'time_samples': r'Nt_corr = (\d+)'}
     result = {}
@@ -82,8 +82,8 @@ def graph_summary(text, meta):
     lattice = re.search(r'Lattice size = ([\d ]+)',text)
     if not lattice or list(map(int,lattice[1].split())) != [4,4,4,16]:
         raise RuntimeError('Generated graph lattice mismatch')
-    if result['version'] != 3:
-        raise RuntimeError('Established devel regressions require graph format 3; no_1pt is experimental')
+    if result['version'] != expected_version:
+        raise RuntimeError('Expected graph format ' + str(expected_version) + '; selected graph is incompatible')
     for name in ('correlators','time_samples'):
         if result[name] != meta[name]:
             raise RuntimeError('Generated graph '+name+' differs from case')

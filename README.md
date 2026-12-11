@@ -61,6 +61,8 @@ setenv CHROMA_BIN /path/to/chroma/install/bin
 builds, set absolute `DATALIB_BIN` for `view_corr_graph` and `dump_corr_graph`.
 The standalone Chroma and split-workflow runners also accept `--datalib-bin`;
 tool TOML files accept `datalib_bin`. Use tools matching the graph format.
+`run_chroma.sh` accepts either `--graph-input` XML or `--graph-bin` for an
+existing format-4 binary; see [the Chroma guide](docs/run-chroma.md).
 Graph inspection requires an explicit datalib selection; there is no Redstar fallback. Chroma workflows require `CHROMA_BIN/chroma`. Equivalent
 `--redstar-bin` / `--chroma-bin` options or absolute `redstar_bin` / `chroma_bin`
 entries in an explicit tool TOML are accepted. Command-line directories override
